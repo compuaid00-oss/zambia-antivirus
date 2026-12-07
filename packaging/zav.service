@@ -1,0 +1,13 @@
+# Example system unit. `zav install --system` writes this with the real binary path.
+[Unit]
+Description=Zambia Antivirus real-time protection
+After=local-fs.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/zav watch
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

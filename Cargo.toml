@@ -1,0 +1,29 @@
+[package]
+name = "zav"
+version = "0.1.0"
+edition = "2021"
+description = "Zambia Antivirus real-time protection for Windows and Linux"
+license = "MIT"
+publish = false
+
+[[bin]]
+name = "zav"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+clap = { version = "4", features = ["derive"] }
+ctrlc = "3"
+directories = "5"
+fs2 = "0.4"
+hex = "0.4"
+notify = "6.1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", default-features = false, features = ["fmt", "std", "ansi"] }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
